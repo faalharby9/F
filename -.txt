@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهداف ومتطلعات قسم الطب النفسي بالنادي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Amiri', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f9ff 0%, #e8f4f8 100%);
+            padding: 30px;
+            line-height: 1.8;
+            color: #2c3e50;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(0deg) translate(-10px, -10px); }
+            50% { transform: rotate(180deg) translate(10px, 10px); }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .goal-item {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05) 0%, rgba(155, 89, 182, 0.05) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .goal-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15);
+        }
+
+        .goal-item:nth-child(odd) {
+            border-left-color: #3498db;
+        }
+
+        .goal-item:nth-child(even) {
+            border-left-color: #9b59b6;
+        }
+
+        .goal-item:nth-child(3n) {
+            border-left-color: #2ecc71;
+        }
+
+        .goal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .goal-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .goal-icon {
+            font-size: 1.8em;
+            flex-shrink: 0;
+        }
+
+        .goal-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+
+        .goal-description {
+            font-size: 1em;
+            color: #5a6c7d;
+            margin-right: 50px;
+            line-height: 1.7;
+            padding: 15px 0;
+        }
+
+        .campaign-name {
+            font-weight: 600;
+            color: #8e44ad;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #bdc3c7 20%, #bdc3c7 80%, transparent 100%);
+            margin: 30px 0;
+            border-radius: 1px;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px 30px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9em;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .decorative-element {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+            }
+            
+            .container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .goal-item:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        /* Print button */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">🖨️ طباعة PDF</button>
+    
+    <div class="container">
+        <div class="decorative-element"></div>
+        
+        <div class="header">
+            <h1>أهداف ومتطلعات قسم الطب النفسي بالنادي</h1>
+            <div class="subtitle">وَفِي أَنفُسِكُمْ أَفَلَا تُبْصِرُونَ</div>
+        </div>
+
+        <div class="content">
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">1</div>
+                    <div class="goal-icon">🎨</div>
+                    <div class="goal-title">مسابقة كتابة وفن تعبيري عن الصحة النفسية</div>
+                </div>
+                <div class="goal-description">
+                    تشجيع الطلاب والمجتمع على التعبير عن المشاعر بطريقة إبداعية، من خلال رسومات، قصائد، أو أعمال فنية.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">2</div>
+                    <div class="goal-icon">📚</div>
+                    <div class="goal-title">ورشة عمل: التعامل مع القلق في أيام الاختبارات</div>
+                </div>
+                <div class="goal-description">
+                    تزويد الطلاب بأدوات عملية للتحكم بالقلق وتحسين التركيز والأداء الدراسي.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">3</div>
+                    <div class="goal-icon">🧠</div>
+                    <div class="goal-title">ورشة عمل: إدارة الضغوط بطريقة علمية وممتعة</div>
+                </div>
+                <div class="goal-description">
+                    تعليم تقنيات عملية تساعد على تعزيز الصحة النفسية اليومية وتقليل التوتر.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">4</div>
+                    <div class="goal-icon">💤</div>
+                    <div class="goal-title">حملة <span class="campaign-name">"سكون"</span></div>
+                </div>
+                <div class="goal-description">
+                    توعية الطلاب والمجتمع بأهمية النوم والاسترخاء على الصحة النفسية والجسدية، مع أنشطة تفاعلية قصيرة.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">5</div>
+                    <div class="goal-icon">💚</div>
+                    <div class="goal-title">حملة <span class="campaign-name">"من الداخل للخارج"</span></div>
+                </div>
+                <div class="goal-description">
+                    تعزيز الوعي بالعلاقة الوثيقة بين الصحة النفسية والجسدية، وتقديم نصائح عملية لتحسين جودة الحياة.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">6</div>
+                    <div class="goal-icon">🌍</div>
+                    <div class="goal-title">تفعيل اليوم العالمي للصحة النفسية (10 أكتوبر)</div>
+                </div>
+                <div class="goal-description">
+                    تنظيم محاضرات، معارض، أو حملات توعية لتعزيز فهم المجتمع بالصحة النفسية وأهمية طلب الدعم عند الحاجة.
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-number">7</div>
+                    <div class="goal-icon">🧩</div>
+                    <div class="goal-title">اليوم العالمي للتوحد (2 أبريل)</div>
+                </div>
+                <div class="goal-description">
+                    رفع الوعي بأهمية دعم ذوي الاحتياجات الخاصة واهتمامهم بالصحة النفسية، وتشجيع المجتمع على التقبل والفهم.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>قسم الطب النفسي بالنادي • نحو مجتمع أكثر وعياً وصحة نفسية</p>
+            <p style="margin-top: 10px; font-weight: 600; color: #667eea;">رئيس النادي: فيصل المرعشي</p>
+        </div>
+    </div>
+</body>
+</html>
